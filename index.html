@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makkah International Real Estate</title>
+<meta name="claude:search" content="Website for Makkah International, a real estate agency in Dokki and nearby areas. Visitors filter sample rentals and sales, save favourites, and send viewing requests or list a property by WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ec;--card:#fff;--ink:#12302f;--mute:#55706c;--deep:#0f4a47;--gold:#e3a72f;--line:#cfd8d2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1f1f;--card:#15302e;--ink:#e8f0ec;--mute:#9db5af;--line:#2b4a47;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1f1f;--card:#15302e;--ink:#e8f0ec;--mute:#9db5af;--line:#2b4a47;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Cairo,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Cairo,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header{background:var(--deep);color:#fff;background-image:repeating-linear-gradient(45deg,#ffffff0d 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#ffffff0d 0 2px,transparent 2px 22px)}
+nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px}nav a{color:#fff;margin-inline-start:16px}nav button{margin-inline-start:16px;padding:4px 12px}
+h1{font-size:clamp(2rem,6vw,3.6rem);max-width:15ch;padding-top:48px}
+header p{max-width:48ch}
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:var(--card);color:var(--ink);padding:16px;border-radius:120px 120px 8px 8px/48px 48px 8px 8px;margin-top:28px;padding-top:30px;transform:translateY(24px);border:1px solid var(--line)}
+label{font-size:.85rem;color:var(--mute);display:block}
+input,select,button,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{background:var(--gold);color:#1d1602;border:0;font-weight:600;cursor:pointer;width:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-top:64px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin:18px 0 56px}
+article{background:var(--card);border:1px solid var(--line);border-radius:140px 140px 8px 8px/70px 70px 8px 8px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:150px;background:var(--c);display:grid;place-items:end center;color:#fff;font:1.3rem Marcellus,serif;padding:14px}
+article div.b{padding:14px;display:grid;gap:6px;flex:1}
+.price{font-weight:600;font-size:1.2rem}.row{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+form{display:grid;gap:10px;max-width:520px;margin:16px 0 48px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(520px,92vw)}dialog::backdrop{background:#000a}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute)}
+</style></head><body>
+<header><div class="w" style="padding-bottom:1px">
+<nav><b>Makkah International</b><span><a href="#homes">Properties</a><a href="#list">List yours</a><button type="button" id="lang"></button></span></nav>
+<h1>Your next address in Cairo, from Dokki outwards</h1>
+<p>Furnished stays, long-term rentals and homes for sale, for Egyptian, Gulf and international clients.</p>
+<div class="search">
+<label>I want to<select id="type"><option value="">See everything</option><option>Furnished rent</option><option>Unfurnished rent</option><option>Buy</option></select></label>
+<label>Area<select id="area"><option value="">All areas</option><option>Dokki</option><option>Mohandessin</option><option>Agouza</option></select></label>
+<label>Bedrooms<select id="beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<label>Maximum price (EGP)<input id="max" type="number" min="0" placeholder="No limit"></label>
+</div></div></header>
+<main class="w">
+<div class="bar" id="homes"><h2 id="count"></h2><label><input type="checkbox" id="fav" style="width:auto"> Saved only</label></div>
+<p style="color:var(--mute)">Sample listings shown for preview. Real properties and photos go here.</p>
+<div class="grid" id="grid"></div>
+<h2 id="list">List your property with us</h2>
+<form id="owner"><label>Your name<input name="Name" required></label><label>Phone<input name="Phone" required type="tel"></label><label>Property details<textarea name="Property" rows="3" required placeholder="Area, bedrooms, rent or sale, asking price"></textarea></label><button>Send on WhatsApp</button></form>
+</main>
+<footer><div class="w">Makkah International Real Estate, Dokki, Giza<div dir="ltr">WhatsApp: <a style="color:inherit" href="https://wa.me/201000726270" target="_blank" rel="noopener">01000726270</a> | <a style="color:inherit" href="https://wa.me/201044343903" target="_blank" rel="noopener">01044343903</a></div></div></footer>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dd"></p>
+<form id="ask" style="margin:0"><label>Your name<input name="Name" required></label><label>Preferred viewing or move-in date<input name="Date" type="date" required></label><button>Request viewing on WhatsApp</button><button type="button" class="ghost" onclick="dlg.close()">Close</button></form></dialog>
+<script>
+const WA="201000726270"; // office WhatsApp, digits only with country code
+const L=[
+["S-101","Furnished rent","Dokki",2,110,28000,"#1f6f6a"],
+["S-102","Furnished rent","Mohandessin",3,160,45000,"#8a5a2b"],
+["S-103","Unfurnished rent","Agouza",2,100,12000,"#3d5a80"],
+["S-104","Unfurnished rent","Dokki",3,140,18000,"#6b4e71"],
+["S-105","Buy","Mohandessin",3,175,6500000,"#2f6b46"],
+["S-106","Buy","Dokki",2,120,4200000,"#9a4b3c"]];
+const $=id=>document.getElementById(id);
+let saved=[];try{saved=JSON.parse(localStorage.getItem('saved'))||[]}catch(e){}
+const price=l=>'EGP '+l[5].toLocaleString('en')+(l[1]=='Buy'?'':' / month');
+const name=l=>l[3]+'-bedroom in '+l[2];
+function draw(){
+const r=L.filter(l=>(!type.value||l[1]==type.value)&&(!area.value||l[2]==area.value)&&l[3]>=+beds.value&&(!max.value||l[5]<=+max.value)&&(!fav.checked||saved.includes(l[0])));
+$('count').textContent=r.length+(r.length==1?' property':' properties');
+$('grid').innerHTML=r.map(l=>`<article><div class="art" style="--c:${l[6]}${l[7]?`;background:url(${l[7]}) center/cover`:''}">${l[2]}</div><div class="b"><h3>${name(l)}</h3><span>${l[1]}, ${l[4]} m², ref ${l[0]}</span><span class="price">${price(l)}</span><div class="row"><button data-v="${l[0]}">Request viewing</button><button class="ghost" data-s="${l[0]}" aria-pressed="${saved.includes(l[0])}">${saved.includes(l[0])?'♥ Saved':'♡ Save'}</button></div></div></article>`).join('')||'<p>No matches. Try another area or a higher maximum price.</p>'}
+const type=$('type'),area=$('area'),beds=$('beds'),max=$('max'),fav=$('fav'),dlg=$('dlg');
+[type,area,beds,max,fav].forEach(e=>e.addEventListener('input',draw));
+let cur;
+$('grid').onclick=e=>{const {v,s}=e.target.dataset;
+if(v){cur=L.find(l=>l[0]==v);$('dt').textContent=name(cur);$('dd').textContent=cur[1]+', '+price(cur);dlg.showModal()}
+if(s){saved=saved.includes(s)?saved.filter(x=>x!=s):[...saved,s];try{localStorage.setItem('saved',JSON.stringify(saved))}catch(e){}draw()}};
+function send(e,head){e.preventDefault();const t=head+(SRC?'\nSource: '+SRC:'')+'\n'+[...new FormData(e.target)].map(x=>x.join(': ')).join('\n');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')}
+$('ask').onsubmit=e=>send(e,'Viewing request for '+cur[0]);
+$('owner').onsubmit=e=>send(e,'I want to list a property');
+const SRC={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',snapchat:'Snapchat'}[location.hash.slice(1)];
+const AR={'Makkah International Real Estate, Dokki, Giza':'مكة إنترناشيونال للعقارات، الدقي، الجيزة','Makkah International':'مكة إنترناشيونال','Properties':'العقارات','List yours':'اعرض عقارك','Your next address in Cairo, from Dokki outwards':'عنوانك الجاي في القاهرة يبدأ من الدقي','Furnished stays, long-term rentals and homes for sale, for Egyptian, Gulf and international clients.':'إيجار مفروش وإيجار طويل وشقق تمليك، للمصريين والخليجيين والأجانب.','I want to':'عايز','See everything':'كل العروض','Unfurnished rent':'إيجار بدون فرش','Furnished rent':'إيجار مفروش','Buy':'تمليك','All areas':'كل المناطق','Area':'المنطقة','Dokki':'الدقي','Mohandessin':'المهندسين','Agouza':'العجوزة','Bedrooms':'غرف النوم','Any':'أي عدد','Maximum price (EGP)':'أقصى سعر (جنيه)','No limit':'بدون حد','Saved only':'المحفوظة فقط','Sample listings shown for preview. Real properties and photos go here.':'عروض تجريبية للمعاينة، وهنا هتتحط العقارات والصور الحقيقية.','List your property with us':'اعرض عقارك معانا','Your name':'اسمك','Phone':'الموبايل','Property details':'تفاصيل العقار','Area, bedrooms, rent or sale, asking price':'المنطقة، عدد الغرف، إيجار أو بيع، السعر','Send on WhatsApp':'ابعت على واتساب','Preferred viewing or move-in date':'ميعاد المعاينة أو السكن المناسب','Request viewing on WhatsApp':'اطلب معاينة على واتساب','Request viewing':'اطلب معاينة','Close':'إغلاق','♥ Saved':'♥ محفوظ','♡ Save':'♡ احفظ','properties':'عقارات','property':'عقار','-bedroom in':' غرف نوم في','EGP':'جنيه','/ month':'في الشهر','m²':'م²','ref':'كود','No matches. Try another area or a higher maximum price.':'مفيش نتائج. جرب منطقة تانية أو سعر أعلى.'};
+const KEYS=Object.keys(AR).sort((a,b)=>b.length-a.length);
+let lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(e){}
+const T=s=>lang=='ar'?KEYS.reduce((x,k)=>x.split(k).join(AR[k]),s):s;
+function tr(){document.querySelectorAll('header,main,footer,dialog').forEach(root=>{const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode()){if(n.parentNode.id=='lang')continue;if(n._out!==n.nodeValue)n._en=n.nodeValue;n.nodeValue=n._out=T(n._en)}});
+document.querySelectorAll('[placeholder]').forEach(i=>{i.dataset.en=i.dataset.en||i.placeholder;i.placeholder=T(i.dataset.en)});
+document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';$('lang').textContent=lang=='ar'?'English':'عربي'}
+document.querySelectorAll('option').forEach(o=>o.value=o.value);
+const base=draw;draw=()=>{base();tr()};
+[type,area,beds,max,fav].forEach(e=>e.addEventListener('input',tr));
+$('grid').addEventListener('click',tr);
+$('lang').onclick=()=>{lang=lang=='ar'?'en':'ar';try{localStorage.setItem('lang',lang)}catch(e){}tr()};
+const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRnZMSTXYZ6UbrE3wu2NmZKC6-8bH__VOeUzkQbO-UjoE1rhdWAQSexPyGxKIgkSuRvF6-qQZx8R79q/pub?gid=1906772789&single=true&output=csv";
+function csv(t){const R=[[]];let v='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==','){R.at(-1).push(v);v=''}else if(c=='\n'){R.at(-1).push(v);v='';R.push([])}else if(c!='\r')v+=c}R.at(-1).push(v);return R}
+const MAP={'مفروش':'Furnished rent','بدون فرش':'Unfurnished rent','تمليك':'Buy','الدقي':'Dokki','المهندسين':'Mohandessin','العجوزة':'Agouza'};
+const clean=x=>{x=(x||'').replace(/[<>"'`]/g,'').trim();return MAP[x]||x};
+const num=x=>+String(x||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d.]/g,'')||0;
+if(SHEET){L.length=0;document.querySelector('#homes+p').remove();
+fetch(SHEET).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+csv(t).slice(1).forEach(c=>{if(c[0]&&(c[7]||'').trim()=='نعم'){const p=(c[6]||'').trim();L.push([clean(c[0]),clean(c[1]),clean(c[2]),num(c[3]),num(c[4]),num(c[5]),'#1f6f6a',/^https:\/\/[^\s"'<>()]+$/.test(p)?p:''])}});draw()})
+.catch(()=>{$('grid').textContent='تعذر تحميل العروض، كلمنا على واتساب.'})}
+draw();
+</script></body></html>
